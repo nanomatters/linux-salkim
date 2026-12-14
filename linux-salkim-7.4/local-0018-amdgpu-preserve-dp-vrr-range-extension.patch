@@ -7,14 +7,14 @@ Extend the upper bound, and lower a raised minimum only when needed for
 LFC. Ignore unsupported, zero and reversed AMD ranges.
 
 This carries the existing package policy. It does not change native HDMI
-or PCON range selection.
+or PCON range selection. Include the helper in the display selftest.
 
 Link: https://www.mail-archive.com/dri-devel@lists.freedesktop.org/msg589347.html
 ---
 diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 --- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
 +++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3715,6 +3715,24 @@
+@@ -3720,6 +3720,24 @@
  }
  EXPORT_IF_KUNIT(get_amd_vsdb);
  
@@ -39,7 +39,7 @@ diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drive
  /**
   * amdgpu_dm_update_freesync_caps - Update Freesync capabilities
   *
-@@ -3798,7 +3816,23 @@
+@@ -3803,7 +3821,23 @@
  	has_vsdb = get_amd_vsdb(amdgpu_dm_connector, &vsdb_info) != 0;
  	amdgpu_dm_connector->vsdb_info = vsdb_info;
  
@@ -64,3 +64,26 @@ diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drive
  		/* copy refresh rate info as long as VSDB advertises FreeSync */
  		if (vsdb_info.freesync_supported) {
  			amdgpu_dm_connector->min_vfreq = vsdb_info.min_refresh_rate_hz;
+diff --git a/tools/testing/selftests/drivers/amdgpu/test_display_migration.py b/tools/testing/selftests/drivers/amdgpu/test_display_migration.py
+index 607e78a8c22a..895d4a94252f 100644
+--- a/tools/testing/selftests/drivers/amdgpu/test_display_migration.py
++++ b/tools/testing/selftests/drivers/amdgpu/test_display_migration.py
+@@ -38,4 +38,5 @@ class DisplayMigrationTests(unittest.TestCase):
+         path = DISPLAY / 'amdgpu_dm/amdgpu_dm_connector.c'
+-        functions = self.function(path, 'get_amd_vsdb') + '\n' + self.function(
+-            path, 'amdgpu_dm_update_freesync_caps')
++        functions = '\n'.join(self.function(path, name) for name in
++                              ('get_amd_vsdb', 'extend_range_from_vsdb',
++                               'amdgpu_dm_update_freesync_caps'))
+         self.run_program(CAPS_HARNESS.replace('ACTUAL_FUNCTIONS', functions))
+@@ -66,3 +67,5 @@ CAPS_HARNESS = r'''
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <string.h>
++typedef uint16_t u16;
+ struct edid { int unused; };
+@@ -76,3 +79,3 @@ struct drm_connector {
+     void *state, *dev;
+-    struct {
++    struct drm_display_info {
+         struct { int min_vfreq, max_vfreq; } monitor_range;

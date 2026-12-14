@@ -81,11 +81,11 @@ else
 fi
 
 pkgbase="linux-$_pkgsuffix"
-pkgver=7.4rc6
-pkgrel=3
+pkgver=7.4rc7
+pkgrel=1
 _srcname=kernel-salkim
 # Update this salkim-7.4 pin together with pkgrel.
-_kernel_commit=c1284cb79fe6ad100d93c8c739c03c8ed8d2da11
+_kernel_commit=fbcdc471a5a7cb423dcf91b6095c945bc18ff0b7
 pkgdesc='Linux Salkim kernel with AMDGPU and ntsync IOCP improvements'
 arch=('x86_64')
 url="https://github.com/nanomatters/kernel-salkim"
@@ -484,7 +484,7 @@ done
 
 b2sums=('SKIP'
         'ee18396f3520a1ec80bd22a7365eba4d6168cf39d75802ff95b0f481f0c9f5e9550d4046acaab0f5759f9fd8af3b0435e6aa10f32c4faf901821927e6370b198'
-        '5da554df3fc7593b1cf6587ee834193b90bec833fc330a5e3fa5df678e6129897dc5a31804a9245d6eda6787fb9a7b7ba2cf907d37979ec9b9a96fdd42b5b7b9')
+        '61bdd7ff83720db808791424f4f38d21b5b42e64901a4d5506e7198a49870e514fea1199809e32ffb299060960b142a09681be4c97f22dace4d2e5d67c7d1b8d')
 if _is_lto_kernel; then
     b2sums+=('28f6b22fecbf52ab5eb38ee57b743884ce9c1a71587c3e92d8b7b3d0b755b603ecbb6a19e1196fc6f5de49a88ccffb5364876dd88da47143a6a84d756b8a6284')
 fi
