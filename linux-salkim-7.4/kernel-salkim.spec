@@ -13,7 +13,7 @@
 
 Name:           kernel-salkim
 Version:        7.4.0
-Release:        0.12.rc7%{?dist}
+Release:        1%{?dist}
 Summary:        Linux kernel with Salkim AMDGPU and ntsync IOCP improvements
 License:        GPL-2.0-only
 URL:            https://github.com/nanomatters/kernel-salkim
@@ -47,14 +47,13 @@ BuildRequires:  tar
 BuildRequires:  xz
 BuildRequires:  zstd
 
-# The release candidate suffix is carried in the RPM release.
 %global kernel_version %{version}
 %global kver %{kernel_version}-%{release}.%{_arch}
 %global kernel_dir /usr/lib/modules/%{kver}
 %global devel_dir /usr/src/kernels/%{kver}
 
 # Update this salkim-7.4 pin together with Release.
-%global kernel_commit 52a81e7d0a89b455c5e6ffc86b238d8fd6e9cd8a
+%global kernel_commit a0d0c3a7f0cf074ca7b8b8eeb8ab9f3376d5843d
 
 Source0:        %{url}/archive/%{kernel_commit}.tar.gz
 Source1:        config
@@ -133,8 +132,6 @@ Installs matching Salkim kernel and development packages.
 %prep
 %setup -q -n kernel-salkim-%{kernel_commit}
 %autopatch -p1
-# Keep one separator in kernel-uname-r RPM dependencies.
-sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION =/' Makefile
 cp %{SOURCE1} .config
 
 # COPR builds must run on other machines and retain Fedora's SELinux policy.
