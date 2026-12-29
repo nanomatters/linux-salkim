@@ -13,7 +13,7 @@
 
 Name:           kernel-salkim
 Version:        7.3.11
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Linux kernel with Salkim AMDGPU and ntsync IOCP improvements
 License:        GPL-2.0-only
 URL:            https://github.com/nanomatters/kernel-salkim
@@ -54,7 +54,7 @@ BuildRequires:  zstd
 %global devel_dir /usr/src/kernels/%{kver}
 
 # Update this salkim-7.3 pin together with Release.
-%global kernel_commit 0fd412af93cafd58551215ebee07ac21941dec07
+%global kernel_commit 757836124aaa66a0467374ddd4eb941746c63c24
 
 Source0:        %{url}/archive/%{kernel_commit}.tar.gz
 Source1:        config
