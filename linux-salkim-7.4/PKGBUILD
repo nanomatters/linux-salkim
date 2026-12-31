@@ -82,10 +82,10 @@ fi
 
 pkgbase="linux-$_pkgsuffix"
 pkgver=7.4.0
-pkgrel=6
+pkgrel=7
 _srcname=kernel-salkim
 # Update this salkim-7.4 pin together with pkgrel.
-_kernel_commit=ad4483ca9678c17cbe83e9583067677866526a5e
+_kernel_commit=7c14bc7fbcc3e6deaf1ed28890d4f024bcb97996
 pkgdesc='Linux Salkim kernel with AMDGPU and ntsync IOCP improvements'
 arch=('x86_64')
 url="https://github.com/nanomatters/kernel-salkim"
