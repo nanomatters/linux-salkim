@@ -1,7 +1,7 @@
 pkgbase = linux-salkim
 	pkgdesc = Linux Salkim kernel with AMDGPU and ntsync IOCP improvements
 	pkgver = 7.3.11
-	pkgrel = 5
+	pkgrel = 6
 	url = https://github.com/nanomatters/kernel-salkim
 	arch = x86_64
 	license = GPL-2.0-only
@@ -31,7 +31,7 @@ pkgbase = linux-salkim
 	options = !strip
 	options = !debug
 	options = !lto
-	source = kernel-salkim::git+https://github.com/nanomatters/kernel-salkim.git#commit=757836124aaa66a0467374ddd4eb941746c63c24
+	source = kernel-salkim::git+https://github.com/nanomatters/kernel-salkim.git#commit=931410586f915f9021227a68a925e94605c1c6c9
 	source = config
 	source = 96f023bb8c13bbe6662f28da97cf5b5787e58fe1.patch::https://github.com/CachyOS/linux/commit/96f023bb8c13bbe6662f28da97cf5b5787e58fe1.patch
 	source = local-0018-amdgpu-preserve-dp-vrr-range-extension.patch
